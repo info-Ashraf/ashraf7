@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashraf | Meta Ads, Pixel &amp; GA4 Specialist</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12141c;
+    --navy-2:#181b26;
+    --cream:#efe9dd;
+    --cream-2:#e6dfd0;
+    --orange:#ff5a2b;
+    --orange-2:#ff7a4d;
+    --green:#3f8a4b;
+    --green-2:#4a9c57;
+    --ink:#1b1c22;
+    --muted:#8b8d98;
+    --line:rgba(255,255,255,0.08);
+    --line-dark:rgba(0,0,0,0.08);
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Archivo',sans-serif;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--orange);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:16px;height:2px;background:var(--orange);display:inline-block;}
+  h1,h2,h3{
+    font-family:'Archivo',sans-serif;
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    font-weight:800;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 24px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:14.5px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-green{background:var(--green);color:#fff;}
+  .nav-cta{padding:10px 16px;font-size:13px;}
+  .btn-green:hover{background:var(--green-2); box-shadow:0 10px 24px rgba(63,138,75,.35);}
+  .btn-outline{border-color:rgba(255,255,255,.25);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.08);}
+  .btn-outline-dark{border-color:rgba(0,0,0,.18);color:var(--ink);}
+  .btn-outline-dark:hover{background:rgba(0,0,0,.06);}
+  .btn-orange{background:var(--orange);color:#fff;}
+  .btn-orange:hover{background:var(--orange-2); box-shadow:0 10px 24px rgba(255,90,43,.35);}
+  .btn-dark{background:var(--navy);color:#fff;}
+  .btn-dark:hover{background:#22242f;}
+  .pill-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.15);
+    font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    color:#cfd2dc;
+  }
+  .pill-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 4px rgba(74,156,87,.2);}
+
+  /* ===== NAV ===== */
+  header.site-header{
+    background:var(--navy);
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    max-width:1240px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Archivo',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.01em;}
+  .logo .mark{
+    width:42px;height:42px;border-radius:9px;
+    background:linear-gradient(145deg,var(--orange),#ff8a5c);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;color:#12141c;
+  }
+  .logo-img-mark{background:transparent !important;padding:0;overflow:hidden;}
+  .logo-img-mark img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;}
+  .growzion-mark{background:transparent !important;}
+  .growzion-mark img{border-radius:8px;object-fit:contain !important;padding:2px;box-sizing:border-box;}
+  .review-card{position:relative;}
+  .review-country{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 12px rgba(0,0,0,.08);font-size:10px;line-height:1;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#666873;white-space:nowrap;}
+  .review-platform{color:#1b1c22;}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:#cfd2dc;
+    transition:color .15s;
+  }
+  .nav-links a:hover{color:#fff;}
+  .nav-right{display:flex;align-items:center;gap:20px;}
+  .nav-meta{
+    display:flex;gap:14px;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:#6d707c;font-weight:600;
+  }
+  .nav-meta span:not(:last-child)::after{content:"/";margin-left:14px;color:#40424d;}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0) 0 0/26px 26px,
+      var(--navy);
+    color:#fff;
+    padding:70px 0 0;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    gap:50px;align-items:center;
+    padding-bottom:70px;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.6vw,72px);
+    color:#fff;
+    margin:22px 0 22px;
+  }
+  .hero h1 .accent{color:var(--orange);}
+  .hero p.lead{
+    font-size:16.5px;line-height:1.65;color:#a9acb8;
+    max-width:460px;margin-bottom:32px;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-photo{
+    position:relative;
+    aspect-ratio:4/4.6;
+  }
+  .hero-photo img{
+    width:100%;height:100%;
+    object-fit:contain;
+    object-position:bottom center;
+    filter:drop-shadow(0 26px 34px rgba(0,0,0,.5)) drop-shadow(0 4px 10px rgba(0,0,0,.35));
+  }
+  .hero-photo .photo-placeholder{
+    width:100%;height:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#5a5d6a;gap:10px;text-align:center;padding:20px;
+  }
+  .hero-photo .photo-placeholder svg{width:64px;height:64px;opacity:.5;}
+  .hero-photo .tagbox{
+    position:absolute;top:20px;left:20px;
+    background:rgba(18,20,28,.75);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;
+    padding:10px 14px;
+    font-size:12.5px;font-weight:600;color:#e8e9ee;
+  }
+  .hero-photo .badge-float{
+    position:absolute;bottom:20px;right:20px;z-index:3;
+    background:var(--orange);
+    color:#fff;font-weight:700;font-size:13px;
+    padding:12px 18px;border-radius:999px;
+    box-shadow:0 12px 26px rgba(255,90,43,.4);
+  }
+  .hero-caption{
+    text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:#5a5d6a;font-weight:700;margin-top:14px;
+  }
+  .marquee-strip{
+    border-top:1px solid var(--line);
+    padding:14px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee-strip .track{
+    display:inline-flex;gap:60px;
+    animation:scroll 26s linear infinite;
+    font-family:'Archivo',sans-serif;font-weight:700;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#4c4f5b;
+  }
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* ===== STAT PROOF ===== */
+  .stat-proof{
+    background:#ffffff;color:var(--navy);
+    padding:96px 0;
+    position:relative;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .stat-proof-grid{
+    display:grid;
+    grid-template-columns:0.92fr 1.08fr;
+    gap:64px;
+    align-items:start;
+  }
+  .stat-proof-copy .eyebrow{color:var(--orange);margin-bottom:20px;}
+  .stat-proof-copy h2{
+    font-size:clamp(26px,3vw,38px);
+    color:var(--navy);
+    line-height:1.18;
+    margin-bottom:16px;
+    max-width:460px;
+  }
+  .stat-proof-copy p{
+    font-size:15px;line-height:1.65;color:#5a5d6a;
+    max-width:400px;margin-bottom:30px;
+  }
+  .stat-proof-credibility{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:'Archivo',sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:#5a5d6a;
+    padding-top:22px;border-top:1px solid var(--line-dark);
+  }
+  .stat-proof-credibility .dot{width:6px;height:6px;border-radius:50%;background:var(--green-2);flex:none;box-shadow:0 0 0 4px rgba(74,156,87,.2);}
+  .stat-proof-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-top:1px solid rgba(18,20,28,.12);
+    border-left:1px solid rgba(18,20,28,.12);
+    background:#ffffff;
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .stat-proof-item{
+    padding:30px 30px 28px;
+    border-right:1px solid rgba(18,20,28,.12);
+    border-bottom:1px solid rgba(18,20,28,.12);
+  }
+  .stat-proof-num{
+    font-family:'Archivo',sans-serif;
+    font-weight:900;
+    font-size:clamp(34px,3.6vw,48px);
+    line-height:1;
+    letter-spacing:-0.02em;
+    color:#1e3a72;
+    margin-bottom:10px;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-proof-num .accent{color:var(--orange);}
+  .stat-proof-label{
+    font-size:12.5px;color:#6d707c;font-weight:600;
+    letter-spacing:.01em;
+  }
+  @media (max-width:900px){
+    .stat-proof{padding:64px 0;}
+    .stat-proof-grid{grid-template-columns:1fr;gap:40px;}
+    .stat-proof-copy h2, .stat-proof-copy p{max-width:100%;}
+    .stat-proof-item{padding:24px 20px;}
+    .stat-proof-num{font-size:clamp(30px,9vw,40px);}
+  }
+
+  /* ===== SECTION GENERAL ===== */
+  section{padding:100px 0;}
+  .section-head{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;
+    margin-bottom:56px;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px);color:var(--ink);}
+  .section-head p{color:#6a6c76;font-size:15px;line-height:1.6;max-width:400px;}
+
+  /* ===== CASE STUDY ===== */
+  .case-grid{
+    position:relative;
+    display:block;
+    width:100%;
+    overflow:hidden;
+    min-height:420px;
+  }
+  .case-shot{
+    position:absolute;
+    top:0;
+    left:0;
+    width:calc(50% - 11px);
+    background:#fff;
+    border:1px solid rgba(18,20,28,.10);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.20);
+  }
+  .case-shot:nth-child(even){left:calc(50% + 11px);}
+  .case-shot-label{
+    padding:18px 20px 14px;
+    background:#fff;
+    border-bottom:1px solid rgba(18,20,28,.08);
+  }
+  .case-shot-label h3{
+    font-family:'Archivo',sans-serif;
+    font-size:clamp(17px,2vw,22px);
+    line-height:1.08;
+    letter-spacing:-.02em;
+    color:var(--navy);
+    margin:0;
+  }
+
+  /* ===== PROOF SLIDER ===== */
+  .case-shot.proof-hidden{display:none;}
+  .case-shot.proof-current{display:block;transform:translateX(0);}
+  .case-shot.proof-exit-left{display:block;animation:proofExitLeft .55s cubic-bezier(.22,.61,.36,1) both;}
+  .case-shot.proof-enter-right{display:block;animation:proofEnterRight .55s cubic-bezier(.22,.61,.36,1) both;}
+  @keyframes proofExitLeft{
+    0%{opacity:1;transform:translateX(0);}
+    100%{opacity:0;transform:translateX(-115%);}
+  }
+  @keyframes proofEnterRight{
+    0%{opacity:0;transform:translateX(115%);}
+    100%{opacity:1;transform:translateX(0);}
+  }
+  .case-shot.proof-exit-right{display:block;animation:proofExitRight .18s cubic-bezier(.22,.61,.36,1) both;}
+  .case-shot.proof-enter-left{display:block;animation:proofEnterLeft .18s cubic-bezier(.22,.61,.36,1) both;}
+  @keyframes proofExitRight{
+    0%{opacity:1;transform:translateX(0);}
+    100%{opacity:0;transform:translateX(115%);}
+  }
+  @keyframes proofEnterLeft{
+    0%{opacity:0;transform:translateX(-115%);}
+    100%{opacity:1;transform:translateX(0);}
+  }
+  .proof-more-wrap{display:flex;justify-content:center;margin-top:28px;}
+  .proof-more-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-width:132px;padding:13px 24px;border-radius:999px;
+    border:1px solid rgba(18,20,28,.18);background:#fff;color:var(--navy);
+    font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .proof-more-btn:hover{transform:translateY(-2px);background:#f7f7f7;box-shadow:0 10px 24px rgba(0,0,0,.10);}
+  .proof-more-btn[hidden]{display:none;}
+  .case-shot img{width:100%;display:block;}
+  .case-shot .case-image{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;display:block;background:#fff;}
+  .case-shot .case-video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000;}
+  .case-shot-foot{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+    padding:16px 20px;color:#fff;
+  }
+  .case-shot-foot .name{font-weight:800;font-size:20px;line-height:1.15;color:#fff;}
+  .case-shot-foot .loc{font-size:14px;color:#9b9da8;line-height:1.2;}
+
+  /* ===== REVIEWS ===== */
+  .review-intro{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px;
+  }
+  .review-badge{
+    display:flex;align-items:center;gap:12px;
+    background:#fff;border:1px solid var(--line-dark);
+    padding:12px 18px;border-radius:14px;width:fit-content;margin-top:18px;
+  }
+  .review-badge .ficon{
+    width:34px;height:34px;border-radius:8px;background:#1dbf73;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;
+  }
+  .review-badge .txt{font-size:12.5px;font-weight:600;color:#4a4c55;line-height:1.3;}
+
+  .review-grid{
+    columns:3 280px;column-gap:20px;
+  }
+  .review-card{
+    background:#fff;border:1px solid var(--line-dark);
+    border-radius:16px;padding:6px;margin-bottom:20px;
+    break-inside:avoid;
+    box-shadow:0 14px 30px -20px rgba(0,0,0,.25);
+    transition:transform .2s ease;
+  }
+  .review-card:hover{transform:translateY(-3px);}
+  .review-card img{width:100%;border-radius:11px;display:block;}
+  .review-cta{
+    margin-top:36px;
+    background:var(--navy);color:#fff;border-radius:18px;
+    padding:26px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  .review-cta h5{font-family:'Archivo',sans-serif;font-size:19px;margin-bottom:4px;}
+  .review-cta p{font-size:13px;color:#9497a3;}
+
+  /* ===== PROCESS (dark) ===== */
+  .process{background:var(--navy);color:#fff;}
+  .process .section-head p{color:#9497a3;}
+  .process .section-head h2{color:#fff;}
+  .process-top{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;
+  }
+  .process-top .cell{padding:26px;border-right:1px solid var(--line);}
+  .process-top .cell:last-child{border-right:none;}
+  .cell .num{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:.08em;margin-bottom:10px;}
+  .cell h4{font-family:'Archivo',sans-serif;font-size:17px;margin-bottom:8px;}
+  .cell p{font-size:12.5px;color:#9497a3;line-height:1.5;}
+  .process-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  }
+  .process-grid .cell{border-bottom:1px solid var(--line);}
+  .process-grid .cell:nth-child(3n){border-right:none;}
+  .process-grid .cell:nth-child(n+4){border-bottom:none;}
+  .tick-tags{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:11.5px;color:#6d707c;letter-spacing:.05em;text-transform:uppercase;font-weight:700;}
+
+  /* ===== PRICING ===== */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px;}
+  .price-card{
+    background:#fff;border:1px solid var(--line-dark);border-radius:20px;padding:30px;
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    background:var(--orange);color:#fff;border-color:transparent;
+    transform:translateY(-10px);
+    box-shadow:0 30px 50px -18px rgba(255,90,43,.55);
+    position:relative;
+  }
+  .price-card.featured .price-tag{position:absolute;top:-12px;right:24px;background:var(--navy);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;}
+  .price-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.7;margin-bottom:10px;}
+  .price-amt{font-family:'Archivo',sans-serif;font-weight:900;font-size:38px;margin-bottom:14px;}
+  .price-card h4{font-size:16px;margin-bottom:14px;font-family:'Archivo',sans-serif;font-weight:700;}
+  .price-card ul{list-style:none;margin-bottom:26px;flex-grow:1;}
+  .price-card li{font-size:13px;padding:7px 0;display:flex;gap:8px;align-items:flex-start;color:inherit;opacity:.9;}
+  .price-card li::before{content:"✓";font-weight:800;color:var(--green-2);flex-shrink:0;}
+  .price-card.featured li::before{color:var(--navy);}
+  .price-card .btn{justify-content:center;width:100%;}
+
+  .cta-strip{
+    background:var(--navy);color:#fff;border-radius:18px;
+    padding:26px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  .cta-strip h5{font-family:'Archivo',sans-serif;font-size:17px;margin-bottom:4px;}
+  .cta-strip p{font-size:12.5px;color:#9497a3;}
+
+  /* ===== ABOUT (orange) ===== */
+  .about{background:var(--orange);color:#fff;}
+  .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center;}
+  .about-photo{
+    position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;
+    background:linear-gradient(160deg,#2a2d3a,#181a22);
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;}
+  .about-photo .about-badge{
+    position:absolute;top:16px;left:16px;background:rgba(18,20,28,.7);
+    padding:8px 12px;border-radius:10px;font-size:11px;font-weight:600;
+  }
+  .about-photo .logo-badge{
+    position:absolute;bottom:0;left:0;right:0;
+    background:#fff;padding:14px 18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .logo-badge img{height:56px;width:auto;max-width:100%;object-fit:contain;display:block;}
+  .about h2{font-size:clamp(28px,3.6vw,42px);color:#fff;margin-bottom:18px;max-width:520px;}
+  .about p.lead{font-size:15.5px;line-height:1.7;color:rgba(255,255,255,.9);max-width:520px;margin-bottom:30px;}
+  .about-points{display:flex;gap:16px;flex-wrap:wrap;}
+  .about-points .pt{
+    background:rgba(18,20,28,.18);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;padding:16px 18px;flex:1;min-width:200px;
+  }
+  .about-points .pt .n{font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;margin-bottom:6px;}
+  .about-points .pt p{font-size:12.5px;color:rgba(255,255,255,.85);margin:0;}
+
+  /* ===== CONTACT ===== */
+  .contact{background:var(--navy);color:#fff;}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;}
+  .contact h2{font-size:clamp(32px,4.6vw,54px);color:#fff;margin-bottom:16px;}
+  .contact h2 .accent{color:var(--orange);}
+  .contact p.lead{color:#9497a3;font-size:15px;max-width:420px;margin-bottom:26px;}
+  .contact-note{font-size:12px;color:#6d707c;display:flex;gap:18px;flex-wrap:wrap;}
+  .chat-widget{
+    background:var(--navy-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
+  }
+  .chat-header{
+    background:var(--orange);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .chat-header .t1{font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.85;}
+  .chat-header h4{font-family:'Archivo',sans-serif;font-size:16px;}
+  .chat-body{padding:18px;display:flex;flex-direction:column;gap:10px;}
+  .chip{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    padding:12px 14px;border-radius:10px;font-size:13px;color:#cfd2dc;
+    display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+    transition:background .15s;
+  }
+  .chip:hover{background:rgba(255,255,255,.09);}
+  .chip.active{border-color:var(--orange);color:#fff;}
+  .chat-footer{padding:16px 18px;border-top:1px solid var(--line);}
+  .chat-footer .btn{width:100%;justify-content:center;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy);color:#8b8d98;padding:32px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:12.5px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-family:'Archivo',sans-serif;}
+  .foot-links{display:flex;gap:20px;align-items:center;}
+  .foot-links a{display:inline-flex;align-items:center;gap:7px;color:#8b8d98;}
+  .social-icon{width:17px;height:17px;fill:currentColor;display:block;}
+  .foot-links a:hover{color:#fff;}
+
+  .footer-socials{display:inline-flex;align-items:center;gap:12px;margin-left:12px;vertical-align:middle;}
+  .footer-social-icon{width:18px;height:18px;display:block;fill:currentColor;transition:transform .2s ease,color .2s ease;}
+  .footer-social-link{display:inline-flex;align-items:center;color:#8b8d98;}
+  .footer-social-link:hover{color:#fff;}
+  .footer-social-link:hover .footer-social-icon{transform:translateY(-1px);}
+  .process-grid .cell:nth-child(1) h4{color:var(--orange);}
+  .process-grid .cell:nth-child(2) h4{color:var(--green-2);}
+  .process-grid .cell:nth-child(3) h4{color:#5b8def;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo{order:-1;max-width:340px;margin:0 auto;}
+    .section-head{grid-template-columns:1fr;}
+    .review-intro{grid-template-columns:1fr;}
+    .process-top{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid .cell:nth-child(2n){border-right:none;}
+    .process-grid .cell:nth-child(3){border-right:1px solid var(--line);}
+    .pricing-grid{grid-template-columns:1fr;}
+    .price-card.featured{transform:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo{max-width:320px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .review-grid{columns:2 220px;}
+  }
+  @media (max-width:680px){
+    .case-shot{width:calc(50% - 6px);border-radius:14px;}
+    .case-shot:nth-child(even){left:calc(50% + 6px);}
+    .case-shot-label{padding:14px 14px 11px;}
+    .case-shot-label h3{font-size:15px;}
+    .nav-links,.nav-meta{display:none;}
+    .burger{display:block;}
+    .wrap{padding:0 20px;}
+    section{padding:64px 0;}
+    .process-top{grid-template-columns:1fr;}
+    .process-top .cell{border-right:none;border-bottom:1px solid var(--line);}
+    .process-grid{grid-template-columns:1fr;}
+    .process-grid .cell{border-right:none !important;border-bottom:1px solid var(--line);}
+    .review-grid{columns:1;}
+    .stats{gap:30px;}
+    .case-card{padding:20px;}
+    .cta-strip{flex-direction:column;align-items:flex-start;}
+    .cta-strip .btn{width:100%;justify-content:center;}
+  }
+</style>
+
+<style id="ashraf-blog-styles">
+  .nav-blog-link{
+    border:1px solid rgba(140,255,69,.55);
+    padding:9px 14px;
+    border-radius:9px;
+    color:#b9ff91 !important;
+    transition:.2s ease;
+  }
+  .nav-blog-link:hover{
+    background:rgba(140,255,69,.10);
+    border-color:#8cff45;
+  }
+  body.blog-mode section:not(#blog){display:none !important;}
+  body.blog-mode .hero + .stat-proof{display:none !important;}
+  #blog{
+    min-height:calc(100vh - 80px);
+    padding:120px 0 90px;
+    background:var(--bg, #0b0d12);
+  }
+  .blog-shell{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .blog-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:34px;
+  }
+  .blog-header h2{
+    margin:8px 0 8px;
+    font-size:clamp(38px,5vw,64px);
+    line-height:1;
+  }
+  .blog-header p{max-width:650px;color:rgba(255,255,255,.62);margin:0;}
+  .blog-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 330px;
+    gap:24px;
+  }
+  .blog-card{
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 18px 50px rgba(0,0,0,.18);
+  }
+  .blog-card h3{margin:0 0 18px;font-size:18px;}
+  .blog-field{margin-bottom:16px;}
+  .blog-field label{
+    display:block;
+    margin-bottom:7px;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:rgba(255,255,255,.55);
+  }
+  .blog-field input,.blog-field textarea,.blog-field select{
+    width:100%;
+    box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.10);
+    background:rgba(0,0,0,.20);
+    color:#fff;
+    border-radius:10px;
+    padding:12px 13px;
+    font:inherit;
+    outline:none;
+  }
+  .blog-field input:focus,.blog-field textarea:focus,.blog-field select:focus{
+    border-color:rgba(140,255,69,.7);
+    box-shadow:0 0 0 3px rgba(140,255,69,.08);
+  }
+  .blog-field textarea{min-height:310px;resize:vertical;line-height:1.65;}
+  .blog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .blog-secondary{
+    border:1px solid rgba(255,255,255,.14);
+    background:transparent;
+    color:#fff;
+    border-radius:9px;
+    padding:11px 16px;
+    cursor:pointer;
+  }
+  .blog-secondary:hover{background:rgba(255,255,255,.06);}
+  .blog-status{
+    min-height:20px;
+    margin-top:12px;
+    color:#9dff72;
+    font-size:13px;
+  }
+  .blog-list{display:grid;gap:12px;}
+  .blog-post-item{
+    padding:14px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    background:rgba(255,255,255,.025);
+  }
+  .blog-post-item strong{display:block;margin-bottom:4px;}
+  .blog-post-item small{color:rgba(255,255,255,.48);}
+  .blog-empty{color:rgba(255,255,255,.48);font-size:14px;line-height:1.6;}
+  .blog-back{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:22px;
+    color:rgba(255,255,255,.62);
+    text-decoration:none;
+  }
+  .blog-back:hover{color:#fff;}
+  @media(max-width:800px){
+    .blog-grid{grid-template-columns:1fr;}
+    .blog-header{align-items:flex-start;flex-direction:column;}
+    #blog{padding-top:100px;}
+  }
+</style>
+
+
+<style id="ashraf-v3-text-styles">
+  .hero-services{
+    display:block;
+    margin-top:10px;
+  }
+  .hero-caption-stack{
+    display:flex !important;
+    flex-direction:column;
+    align-items:center;
+    gap:7px;
+    letter-spacing:.08em;
+    font-weight:700;
+  }
+  .hero-caption-stack span{
+    display:block;
+  }
+</style>
+
+
+<style id="ashraf-screenshot-hero">
+  .hero{padding:34px 0 0;}
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);gap:54px;align-items:center;padding-bottom:30px;}
+  .hero h1{font-size:clamp(48px,5.5vw,78px);line-height:.98;margin:22px 0 22px;}
+  .hero h1 .accent{color:var(--orange);}
+  .hero p.lead{font-size:16px;line-height:1.65;color:#c2c5ce;max-width:500px;margin-bottom:28px;}
+  .hero-services{display:block;margin-top:5px;}
+  .hero-photo{aspect-ratio:1/1;max-width:520px;margin-left:auto;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 58%,rgba(69,194,75,.28),rgba(8,12,15,0) 52%),linear-gradient(160deg,#10161a,#070a0d);border:1px solid rgba(255,255,255,.12);box-shadow:0 0 70px rgba(72,190,80,.12);}
+  .hero-photo:before{content:"";position:absolute;inset:8% 10% 0;background:radial-gradient(ellipse at center,rgba(83,210,86,.30),rgba(83,210,86,.10) 35%,transparent 68%);filter:blur(28px);z-index:0;pointer-events:none;}
+  .hero-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 20px rgba(0,0,0,.34)) drop-shadow(0 0 18px rgba(87,198,83,.13));}
+  .hero-photo .tagbox{top:18px;left:18px;}
+  .hero-photo .badge-float{bottom:18px;right:18px;}
+  .hero-caption-inline{display:flex!important;align-items:center;justify-content:flex-start;gap:18px;text-align:left;font-size:12px;letter-spacing:.10em;color:#a5a8b0;margin-top:12px;padding-left:4px;white-space:nowrap;}
+  .hero-caption-inline .service-item{display:inline-flex;align-items:center;gap:8px;}
+  .hero-caption-inline .service-logo{width:30px;height:30px;object-fit:contain;display:block;flex:0 0 30px;}
+  .hero-caption-inline .service-item:last-child .service-logo{width:30px;height:30px;flex-basis:30px;}
+  .hero-caption-inline i{font-style:normal;color:#777b84;}
+  @media(max-width:800px){.hero-caption-inline{justify-content:center;flex-wrap:wrap;white-space:normal;row-gap:12px}.hero-caption-inline .service-logo{width:28px;height:28px;flex-basis:28px}}
+  @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:28px}.hero-photo{order:0;max-width:520px;margin:0 auto}.hero-caption-inline{justify-content:center;flex-wrap:wrap}.hero{padding-top:24px}}
+</style>
+
+
+<style>
+/* New Ashraf logo sizing */
+.logo .logo-img-mark{width:48px;height:48px;border-radius:10px;flex:0 0 48px;}
+.logo .logo-img-mark img{width:100%;height:100%;object-fit:contain;padding:0!important;border-radius:10px;}
+.foot-brand .logo-img-mark{width:42px!important;height:42px!important;border-radius:9px!important;flex:0 0 42px;}
+.foot-brand .logo-img-mark img{width:100%;height:100%;object-fit:contain;padding:0!important;border-radius:9px;}
+@media (max-width:600px){
+  .logo .logo-img-mark{width:42px;height:42px;flex-basis:42px;}
+  .logo .logo-img-mark img{border-radius:9px;}
+}
+</style>
+
+<link rel="icon" type="image/png" sizes="64x64" href="images/misc00.webp">
+
+<style id="requested-ui-updates">
+/* Requested visual updates */
+.eyebrow::before{content:""!important;width:6px!important;height:6px!important;border-radius:50%!important;background:var(--orange)!important;display:inline-block!important;flex:0 0 6px!important;}
+.case-shot-label h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin:0 9px 2px 0;vertical-align:middle;}
+.case-shot-label h3{display:flex;align-items:center;}
+.case-shot-label h3:has(+ img){}
+.case-shot-label h3.results-heading::before{background:var(--green)!important;}
+.nav-cta{padding:10px 17px!important;font-size:13px!important;}
+.ashraf-brand-stack{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1;gap:2px;white-space:nowrap;}
+.scale-with{font-family:'Archivo',sans-serif;font-size:9px;line-height:1;font-weight:700;letter-spacing:.08em;text-transform:none;color:#fff;opacity:.9;}
+.ashraf-brand-text{font-size:23px!important;line-height:1!important;}
+.footer-brand-stack .ashraf-brand-text{font-size:21px!important;}
+.footer-brand-stack .scale-with{font-size:8px;}
+.case-image,.review-card img{cursor:zoom-in;}
+.image-lightbox{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,10,16,.88);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s ease;}
+.image-lightbox.open{opacity:1;visibility:visible;cursor:zoom-out;}
+.image-lightbox img{max-width:96vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 25px 80px rgba(0,0,0,.45);cursor:zoom-out;}
+@media(max-width:600px){.ashraf-brand-text{font-size:20px!important}.nav-cta{padding:9px 13px!important;font-size:12px!important}.scale-with{font-size:8px}.image-lightbox{padding:12px}.image-lightbox img{max-width:98vw;max-height:94vh}}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="logo"><span class="mark logo-img-mark growzion-mark"><img src="images/misc01.webp" alt="Ashraf logo"></span> <span class="ashraf-brand-stack"><span class="scale-with">Scale With</span><span class="ashraf-brand-text">𝓐𝓼𝓱𝓻𝓪𝓯</span></span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+</div>
+    <div class="nav-right">
+      <div class="nav-meta"><span>Meta Ads</span><span>Google Ads</span><span>Tracking</span></div>
+      <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20discuss%20my%20project." class="btn btn-green nav-cta" target="_blank" rel="noopener">Get a Free Consultation</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill-tag"><span class="dot"></span> INDEPENDENT PERFORMANCE MARKETING SPECIALIST</span>
+        <h1>Make every<br><span class="accent">click count.</span></h1>
+        <p class="lead">I'm Ashraf, the guy brands call when their ads stop working.<br><span class="hero-services">Meta Ads Specialist. Google Ads Expert. Google Analytics 4 and Conversion Tracking Nerd. Helping ecommerce brands, local businesses and ambitious founders generate more qualified leads and sales.</span></p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-green">Get a Free Audit →</a>
+          <a href="#work" class="btn btn-outline">See the proof →</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-photo">
+          <!-- REPLACE: main headshot photo -->
+          <img src="images/misc02.webp" alt="Ashraf" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="photo-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            <span>Your headshot photo here</span>
+          </div>
+          <div class="tagbox">Leads → Sales → Scale</div>
+          <div class="badge-float">Data, not guesswork</div>
+        </div>
+        <div class="hero-caption hero-caption-inline">
+  <span class="service-item"><img class="service-logo" src="images/misc03.webp" alt="Meta logo"><span>META ADS</span></span><i>/</i><span class="service-item"><img class="service-logo" src="images/misc04.webp" alt="Google Ads logo"><span>GOOGLE ADS</span></span><i>/</i><span class="service-item"><img class="service-logo" src="images/misc05.webp" alt="Google Analytics logo"><span>CONVERSION TRACKING</span></span>
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee-strip">
+    <div class="track">
+      <span>Meta Ads Manager</span><span>Pixel &amp; Conversions API</span><span>Google Analytics 4</span><span>Funnel Strategy</span><span>Creative Testing</span><span>Tracking Systems</span>
+      <span>Meta Ads Manager</span><span>Pixel &amp; Conversions API</span><span>Google Analytics 4</span><span>Funnel Strategy</span><span>Creative Testing</span><span>Tracking Systems</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAT PROOF ===== -->
+<section class="stat-proof" id="proof">
+  <div class="wrap stat-proof-grid">
+    <div class="stat-proof-copy">
+      <span class="eyebrow">The proof</span>
+      <h2>We can help you get more Sales or Leads.</h2>
+      <p>Strategic Meta &amp; Google Ads, Smarter targeting and Data-driven optimization designed to generate more sales and leads.</p>
+      <div class="stat-proof-credibility"><span class="dot"></span> Top Rated on Upwork · Level Two Seller on Fiverr</div>
+    </div>
+    <div class="stat-proof-stats">
+      <div class="stat-proof-item">
+        <div class="stat-proof-num" data-target="190" data-suffix="+"><span class="num-val">0</span><span class="accent num-suffix"></span></div>
+        <div class="stat-proof-label">Clients Served</div>
+      </div>
+      <div class="stat-proof-item">
+        <div class="stat-proof-num" data-target="27" data-suffix=""><span class="num-val">0</span><span class="accent num-suffix"></span></div>
+        <div class="stat-proof-label">Countries Reached</div>
+      </div>
+      <div class="stat-proof-item">
+        <div class="stat-proof-num" data-target="6" data-suffix="+"><span class="num-val">0</span><span class="accent num-suffix"></span></div>
+        <div class="stat-proof-label">Years of Experience</div>
+      </div>
+      <div class="stat-proof-item">
+        <div class="stat-proof-num" data-target="180" data-suffix="+"><span class="num-val">0</span><span class="accent num-suffix"></span></div>
+        <div class="stat-proof-label">Client Positive Feedback</div>
+      </div>
+    </div>
+    <div class="stat-proof-cta" style="grid-column:1/-1;text-align:center;margin-top:24px;">
+      <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20get%20a%20FREE%20Audit." class="btn btn-green" target="_blank" rel="noopener">Get a FREE Audit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASE STUDY ===== -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Selected proof</div>
+        <h2>The dashboard is the receipt.</h2>
+      </div>
+      <p>Real ad creatives on one side. The performance they generated on the other. No inflated case studies — just the work and the numbers.</p>
+    </div>
+
+    <div class="case-grid">
+      <!-- Added proof page 1: ad creative / approach -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Our Approach</h3></div>
+        <img class="case-image" src="images/proof01.webp" loading="lazy" decoding="async" alt="Facebook and Instagram ad creatives for gadget store">
+      </div>
+
+      <!-- Added proof page 1: Meta Ads Manager results -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Results We Generated</h3></div>
+        <img class="case-image" src="images/proof02.webp" loading="lazy" decoding="async" alt="Meta Ads Manager results for gadget store campaign">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Our Approach</h3></div>
+        <img class="case-image" src="images/proof03.webp" alt="Real estate Meta ad creative showing the campaign approach">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Results We Generated</h3></div>
+        <img class="case-image" src="images/proof04.webp" alt="Real estate Meta Ads results showing 375 leads at $4.44 per lead">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Our Approach</h3></div>
+        <img class="case-image" src="images/proof05.webp" alt="Texas property Meta ad creative showing the campaign approach">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Results We Generated</h3></div>
+        <img class="case-image" src="images/proof06.webp" alt="Texas property Meta Ads results showing 78 leads at $5.09 per lead">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Our Approach</h3></div>
+        <img class="case-image" src="images/proof07.webp" alt="Facebook and Instagram ad creative for a wireless charging product">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Results We Generated</h3></div>
+        <img class="case-image" src="images/proof08.webp" alt="Meta Ads Manager results for a Shopify store sales campaign">
+      </div>
+      <!-- Page 5: Our Approach -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Our Approach</h3></div>
+        <img class="case-image" src="images/proof09.webp" alt="Facebook and Instagram ad creative for a wireless charging product">
+      </div>
+
+      <!-- Page 5: Results We Generated -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Results We Generated</h3></div>
+        <img class="case-image" src="images/proof10.webp" alt="Meta Ads Manager results showing Shopify store sales campaign performance">
+      </div>
+    
+      <!-- Added proof page 6: Meta ads for Pet Store -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Meta ads for Pet Store</h3></div>
+        <img class="case-image" src="images/proof11.webp" alt="Meta ads for Pet Store creative example">
+      </div>
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Meta ads for Pet Store</h3></div>
+        <img class="case-image" src="images/proof12.webp" alt="Meta ads for Pet Store creative example">
+      </div>
+      <!-- Added proof page 7: Meta Carousel Ads -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Meta Carousel Ads</h3></div>
+        <img class="case-image" src="images/proof13.webp" alt="Meta Carousel Ads">
+      </div>
+      <!-- Added proof page 7: Facebook Catalog Campaign -->
+      <div class="case-shot">
+        <div class="case-shot-label"><h3>Facebook Catalog Campaign</h3></div>
+        <img class="case-image" src="images/proof14.webp" alt="Facebook Catalog Campaign">
+      </div>
+
+</div>
+
+    <div class="proof-more-wrap">
+      <button type="button" class="proof-more-btn" id="proofMoreBtn" aria-expanded="false">
+        Click to View More <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="review-intro">
+      <div>
+        <div class="eyebrow">Words from clients</div>
+        <h2>The results matter.<br>So does the experience.</h2>
+      </div>
+      <div>
+        <p style="color:#6a6c76;font-size:15px;line-height:1.6;max-width:400px;">Real feedback from clients who trusted Ashraf with their campaigns, creative testing and growth systems.</p>
+        <div class="review-badge">
+          <div class="ficon">fi</div>
+          <div class="txt">200+ 5 Star reviews ⭐⭐⭐⭐⭐<br>and repeat clients who come back for the next project.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card"><div class="review-country">🇬🇧 United Kingdom</div><img src="images/misc06.webp" alt="Client review: laylakmusic, United Kingdom, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇦🇲 Armenia</div><img src="images/misc07.webp" alt="Client review: daw0yan, Armenia, repeat client, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇬🇧 United Kingdom</div><img src="images/misc08.webp" alt="Client review: yeehrk, United Kingdom, 5 stars"></div>
+      <div class="review-card"><div class="review-country review-platform">🇺🇸 United States</div><img src="images/misc09.webp" alt="Client endorsement: Buildheirs network, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇲🇽 Mexico</div><img src="images/misc10.webp" alt="Client review: jonnblount, Mexico, repeat client, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇺🇸 United States</div><img src="images/misc11.webp" alt="Client review: hesrdelok, United States, 5 stars"></div>
+      <div class="review-card"><div class="review-country review-platform">🇺🇸 United States</div><img src="images/misc12.webp" alt="Client endorsement: Meta and TikTok ads setup and manage for 30 days, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇸🇪 Sweden</div><img src="images/misc13.webp" alt="Client review: bakirkk76, Sweden, repeat client, 5 stars"></div>
+      <div class="review-card"><div class="review-country review-platform">🇺🇸 United States</div><img src="images/misc14.webp" alt="Client review, 5 stars, extremely impressed with professionalism"></div>
+      <div class="review-card"><div class="review-country review-platform">🇺🇸 United States</div><img src="images/misc15.webp" alt="Client endorsement: Facebook Ads setup with Meta Pixel Conversion API, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇹🇷 Turkey</div><img src="images/misc16.webp" alt="Client review: pnrl86, Turkey, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇬🇧 United Kingdom</div><img src="images/misc17.webp" alt="Client review: hourtimeluxe, United Kingdom, 5 stars"></div>
+      <div class="review-card"><div class="review-country">🇺🇸 United States</div><img src="images/misc18.webp" alt="Client review: youngdynasty, United States, repeat client, 5 stars"></div>
+    </div>
+
+    <div class="review-cta">
+      <div>
+        <h5>Liked what you saw?</h5>
+        <p>Let's turn your ad spend into results like these.</p>
+      </div>
+      <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20discuss%20my%20project." class="btn btn-green" target="_blank" rel="noopener">Get a Free Audit &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What I actually do</div>
+        <h2>Performance has a process.</h2>
+      </div>
+      <p>The full stack, from first click to conversion data. Choose the part that is slowing your growth down.</p>
+    </div>
+
+    <div class="process-top">
+      <div class="cell"><div class="num">01</div><h4>Audit</h4><p>Find the leaks in your offer, audience and previous campaign data.</p></div>
+      <div class="cell"><div class="num">02</div><h4>Build</h4><p>Create the strategy, tracking foundation, audiences and creative testing plan.</p></div>
+      <div class="cell"><div class="num">03</div><h4>Launch</h4><p>Put the right campaign structure live with clean events and clear conversion goals.</p></div>
+      <div class="cell"><div class="num">04</div><h4>Optimize</h4><p>Read the signal, improve what matters and scale the winners with intention.</p></div>
+    </div>
+
+    <div class="process-grid">
+      <div class="cell" style="padding:26px;"><h4>Sales campaigns</h4><p>Ecommerce campaigns built around the product, offer and buying friction.</p></div>
+      <div class="cell" style="padding:26px;"><h4>Lead generation</h4><p>Lead ads, instant forms and funnels that give your sales team something useful to follow up.</p></div>
+      <div class="cell" style="padding:26px;"><h4>Tracking systems</h4><p>Meta pixel, Conversions API, GA4: server side tracking installed to be trusted.</p></div>
+      <div class="cell" style="padding:26px;"><h4>Creative testing</h4><p>A testing rhythm for hooks, formats and angles without random sets of advertising.</p></div>
+      <div class="cell" style="padding:26px;"><h4>Retargeting</h4><p>Turn warm attention into the next action with thoughtful sequencing and offer waves.</p></div>
+      <div class="cell" style="padding:26px;"><h4>Funnel strategy</h4><p>Map the journey from scroll to sale, then remove the gaps that make traffic expensive.</p></div>
+    </div>
+
+    <div class="tick-tags"><span>Meta Ads</span><span>GA4</span><span>Google Ads</span><span>CPA / Conversions API</span></div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="packages">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Clear ways to start</div>
+        <h2>Choose your<br><span style="color:var(--orange);">next move.</span></h2>
+      </div>
+      <p>Start with clarity, restart the essentials, or bring me on to run the whole growth engine.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-eyebrow">01 · Starter</div>
+        <div class="price-amt">$99</div>
+        <h4>Perfect for quick audits</h4>
+        <p>Audit your current ads and get immediate optimization wins.</p>
+        <ul>
+          <li>Campaign performance audit</li>
+          <li>Specific recommendations to test</li>
+          <li>One-time delivery</li>
+        </ul>
+        <a href="https://wa.me/8801762883899?text=Hi%20Ashraf%2C%20I%27m%20interested%20in%20moving%20forward%20with%20the%20Starter%20Package.%20Could%20you%20walk%20me%20through%20how%20we%20get%20started%3F" class="btn btn-outline-dark">Choose Starter</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-tag">Most popular</div>
+        <div class="price-eyebrow" style="color:rgba(255,255,255,.85);">02 · Growth</div>
+        <div class="price-amt">$399</div>
+        <h4>The complete foundation</h4>
+        <p>Build your tracking system and launch ads that actually measure what matters.</p>
+        <ul>
+          <li>Meta Pixel setup &amp; verification</li>
+          <li>Conversion API configuration</li>
+          <li>Initial campaign setup &amp; launch</li>
+          <li>14-day optimization period</li>
+        </ul>
+        <a href="https://wa.me/8801762883899?text=Hi%20Ashraf%2C%20I%27m%20interested%20in%20moving%20forward%20with%20the%20Growth%20Package.%20Could%20you%20walk%20me%20through%20how%20we%20get%20started%3F" class="btn btn-dark">Choose Growth</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-eyebrow">03 · Advanced</div>
+        <div class="price-amt">$699</div>
+        <h4>Full growth partnership</h4>
+        <p>Strategy, execution, and ongoing optimization to hit your growth targets.</p>
+        <ul>
+          <li>Complete tracking &amp; data setup</li>
+          <li>Custom ad strategy &amp; audience building</li>
+          <li>Campaign launch &amp; first 30 days</li>
+          <li>Monthly optimization &amp; reporting</li>
+        </ul>
+        <a href="https://wa.me/8801762883899?text=Hi%20Ashraf%2C%20I%27m%20interested%20in%20moving%20forward%20with%20the%20Advanced%20Package.%20Could%20you%20walk%20me%20through%20how%20we%20get%20started%3F" class="btn btn-outline-dark">Choose Advanced</a>
+      </div>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <h5>Not sure which is right for you?</h5>
+        <p>Just send me a message- Happy to explain the differences and help you find your fit.</p>
+      </div>
+      <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20discuss%20my%20project." class="btn btn-orange" target="_blank" rel="noopener">Let's discuss this</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo">
+        <!-- REPLACE: about section photo -->
+        <img src="images/misc19.webp" alt="Ashraf portrait" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-placeholder" style="display:none;background:transparent;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <span style="color:#5a5d6a;">Second photo here</span>
+        </div>
+        <div class="about-badge">Bespoke work · Clear, curious direct</div>
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--navy);">Behind the brand</div>
+        <h2>Built on Experience. Driven by Growth.</h2>
+        <p class="lead">From a one-person freelance journey to helping <span style="color:#000000; font-size:1.12em;">190+ clients across 27 countries.</span>
+No unnecessary services. No complicated jargon. No hiding behind dashboards. Just hands-on strategy, transparent communication, and a genuine focus on helping your business grow.</p>
+          <a href="#contact" class="btn btn-dark">Get a Free Consultation →</a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let's make your<br>next campaign<br><span class="accent">count.</span></h2>
+        <p class="lead">Tell me what you're selling, where you're stuck and what a good month would look like. No fixed required.</p>
+        <div class="contact-note"><span>↺ Reply within 15 minutes</span><span>💬 WhatsApp-first communication</span></div>
+      </div>
+      <div class="chat-widget">
+        <div class="chat-header">
+          <div><div class="t1">Chat with Ashraf</div><h4>What can I help with?</h4></div>
+        </div>
+        <div class="chat-body">
+           <div class="chip active" data-message="Hey Ashraf, I would like to talk about my ads..">General inquiry <span>›</span></div>
+           <div class="chip" data-message="Hey Ashraf, I would like to discuss about Starter Package">Starter package <span>›</span></div>
+           <div class="chip" data-message="Hey Ashraf, I would like to discuss about Standard Package">Standard package <span>›</span></div>
+           <div class="chip" data-message="Hey Ashraf, I would like to discuss about Advanced Package">Advanced package <span>›</span></div>
+         </div>
+         <div class="chat-footer">
+           <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20talk%20about%20my%20ads.." class="btn btn-green whatsapp-contact-btn" target="_blank" rel="noopener">Open WhatsApp →</a>
+         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== BLOG ===== -->
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand"><span class="mark logo-img-mark growzion-mark" style="width:34px;height:34px;border-radius:7px;"><img src="images/misc20.webp" alt="Ashraf logo"></span> <span class="ashraf-brand-stack footer-brand-stack"><span class="scale-with">Scale With</span><span class="ashraf-brand-text">𝓐𝓼𝓱𝓻𝓪𝓯</span></span></div> <div class="foot-links">
+      <a href="https://www.linkedin.com/in/kazi-ashraf198" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.5V20h3.44V8.5ZM5.22 3A2.01 2.01 0 1 0 5.22 7.02 2.01 2.01 0 0 0 5.22 3ZM20.5 13.4c0-3.47-1.85-5.09-4.32-5.09-1.99 0-2.88 1.09-3.38 1.86V8.5H9.36V20h3.44v-5.69c0-1.5.28-2.96 2.15-2.96 1.84 0 1.86 1.72 1.86 3.06V20h3.44l.25-6.6Z"/></svg><span>LinkedIn</span>
+      </a>
+      <a href="https://wa.me/8801762883899?text=Hey%20Ashraf%2C%20I%20would%20like%20to%20discuss%20my%20project." target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.08 0C5.54 0 .22 5.31.22 11.85c0 2.09.55 4.13 1.6 5.93L.11 24l6.39-1.68a11.83 11.83 0 0 0 5.58 1.41h.01c6.53 0 11.85-5.32 11.85-11.85 0-3.17-1.24-6.15-3.42-8.4ZM12.09 21.7h-.01a9.85 9.85 0 0 1-5.02-1.38l-.36-.21-3.79 1 1.01-3.69-.23-.38a9.84 9.84 0 1 1 8.4 4.66Zm5.4-7.38c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.21 5.09 4.5.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg><span>WhatsApp</span>
+      </a>
+    </div>
+    <div><a href="mailto:info.ashraf06@gmail.com">info.ashraf06@gmail.com</a></div>
+  </div>
+</footer>
+
+<script>
+  // simple mobile menu toggle -> scrolls anchors already work via CSS; burger opens a basic list
+  const burger = document.getElementById('burgerBtn');
+  burger.addEventListener('click', () => {
+    let existing = document.getElementById('mobileMenu');
+    if (existing) { existing.remove(); return; }
+    const menu = document.createElement('div');
+    menu.id = 'mobileMenu';
+    menu.style.cssText = 'position:absolute;top:64px;left:0;right:0;background:#181b26;border-bottom:1px solid rgba(255,255,255,.08);padding:18px 24px;display:flex;flex-direction:column;gap:16px;z-index:99;';
+    menu.innerHTML = `
+      <a href="#work" style="color:#fff;font-size:15px;">Work</a>
+      <a href="#reviews" style="color:#fff;font-size:15px;">Reviews</a>
+      <a href="#services" style="color:#fff;font-size:15px;">Services</a>
+      <a href="#packages" style="color:#fff;font-size:15px;">Packages</a>
+      <a href="#about" style="color:#fff;font-size:15px;">About</a>
+`;
+    document.querySelector('header').appendChild(menu);
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.remove()));
+  });
+
+  // contact chip toggle + WhatsApp message
+  document.querySelectorAll('.chat-widget').forEach(widget => {
+    const chips = widget.querySelectorAll('.chip');
+    const whatsappBtn = widget.querySelector('.whatsapp-contact-btn');
+    if (!chips.length || !whatsappBtn) return;
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const message = chip.dataset.message || '';
+        whatsappBtn.href = 'https://wa.me/8801762883899?text=' + encodeURIComponent(message);
+      });
+    });
+  });
+
+  // stat-proof count-up animation: steps through the count 10 times, then settles on the real number
+  (function(){
+    const statNums = document.querySelectorAll('.stat-proof-num');
+    if (!statNums.length) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const STEPS = 30;
+
+    function setFinal(el){
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const valEl = el.querySelector('.num-val');
+      const suffixEl = el.querySelector('.num-suffix');
+      if (valEl) valEl.textContent = target;
+      if (suffixEl) suffixEl.textContent = suffix;
+      if (!valEl) el.textContent = target + suffix;
+    }
+
+    if (prefersReducedMotion) {
+      statNums.forEach(setFinal);
+      return;
+    }
+
+    function animateCount(el){
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const valEl = el.querySelector('.num-val');
+      const duration = 1500;
+      const stepDuration = duration / STEPS;
+      let step = 0;
+
+      function showStep(){
+        step++;
+        const progress = step / STEPS;
+        const eased = 1 - Math.pow(1 - progress, 2); // ease-out, later steps slow down
+        const value = step === STEPS ? target : Math.round(target * eased);
+        if (valEl) valEl.textContent = value;
+        if (step < STEPS) {
+          setTimeout(showStep, stepDuration);
+        } else {
+          setFinal(el);
+        }
+      }
+      showStep();
+    }
+
+    const statSection = document.querySelector('.stat-proof-stats');
+    if (!statSection) { statNums.forEach(setFinal); return; }
+
+    let hasAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAnimated) {
+          hasAnimated = true;
+          statNums.forEach(animateCount);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+
+    observer.observe(statSection);
+  })();
+
+  // Blog editor: local browser storage for drafts/posts.
+  (function(){
+    const blogSection = document.getElementById('blog');
+    if (!blogSection) return;
+
+    const title = document.getElementById('blogTitle');
+    const excerpt = document.getElementById('blogExcerpt');
+    const category = document.getElementById('blogCategory');
+    const content = document.getElementById('blogContent');
+    const status = document.getElementById('blogStatus');
+    const list = document.getElementById('blogList');
+    const saveBtn = document.getElementById('saveBlogBtn');
+    const clearBtn = document.getElementById('clearBlogBtn');
+    const homeBtn = document.getElementById('backHomeBtn');
+    const STORAGE_KEY = 'ashraf_blog_posts_v1';
+
+    function getPosts(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch(e){ return []; }
+    }
+
+    function setPosts(posts){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function renderPosts(){
+      const posts = getPosts();
+      if (!posts.length){
+        list.innerHTML = '<div class="blog-empty">No posts yet. Write your first article and click Save Draft.</div>';
+        return;
+      }
+      list.innerHTML = posts.map((post, index) => `
+        <div class="blog-post-item">
+          <strong>${escapeHtml(post.title || 'Untitled post')}</strong>
+          <small>${escapeHtml(post.category || 'Growth')} · ${new Date(post.updatedAt).toLocaleDateString()}</small>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button type="button" class="blog-secondary blog-edit" data-index="${index}" style="padding:7px 10px;font-size:12px;">Edit</button>
+            <button type="button" class="blog-secondary blog-delete" data-index="${index}" style="padding:7px 10px;font-size:12px;">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.blog-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const post = getPosts()[Number(btn.dataset.index)];
+          if (!post) return;
+          title.value = post.title || '';
+          excerpt.value = post.excerpt || '';
+          category.value = post.category || 'Meta Ads';
+          content.value = post.content || '';
+          status.textContent = 'Loaded draft for editing.';
+          window.scrollTo({top:0, behavior:'smooth'});
+        });
+      });
+
+      list.querySelectorAll('.blog-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const posts = getPosts();
+          posts.splice(Number(btn.dataset.index), 1);
+          setPosts(posts);
+          renderPosts();
+          status.textContent = 'Post deleted.';
+        });
+      });
+    }
+
+    function escapeHtml(value){
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+      }[char]));
+    }
+
+    saveBtn.addEventListener('click', () => {
+      const postTitle = title.value.trim();
+      if (!postTitle){
+        status.textContent = 'Please add a title first.';
+        title.focus();
+        return;
+      }
+
+      const posts = getPosts();
+      const post = {
+        title: postTitle,
+        excerpt: excerpt.value.trim(),
+        category: category.value,
+        content: content.value,
+        updatedAt: Date.now()
+      };
+
+      const existingIndex = posts.findIndex(p => p.title === post.title);
+      if (existingIndex >= 0) posts[existingIndex] = post;
+      else posts.unshift(post);
+
+      setPosts(posts);
+      renderPosts();
+      status.textContent = 'Draft saved in this browser.';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      title.value = '';
+      excerpt.value = '';
+      category.value = 'Meta Ads';
+      content.value = '';
+      status.textContent = 'Ready for a new post.';
+      title.focus();
+    });
+
+    function openBlog(){
+      document.body.classList.add('blog-mode');
+      blogSection.scrollIntoView({behavior:'smooth', block:'start'});
+      renderPosts();
+    }
+
+    function closeBlog(){
+      document.body.classList.remove('blog-mode');
+    }
+
+    document.querySelectorAll('a[href="#blog"]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        openBlog();
+        history.replaceState(null, '', '#blog');
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]:not([href="#blog"])').forEach(link => {
+      link.addEventListener('click', () => {
+        if (document.body.classList.contains('blog-mode')) closeBlog();
+      });
+    });
+
+    homeBtn.addEventListener('click', () => {
+      closeBlog();
+      history.replaceState(null, '', '#top');
+    });
+
+    if (location.hash === '#blog') openBlog();
+    renderPosts();
+  })();
+
+</script>
+
+
+<script>
+  // Proof slider: show 2 screenshots at a time. On the 7th page, clicking again quickly moves backward through the pages to page 1.
+document.addEventListener('DOMContentLoaded', function () {
+  const grid = document.querySelector('#work .case-grid');
+  const button = document.getElementById('proofMoreBtn');
+  if (!grid || !button) return;
+
+  const cards = Array.from(grid.querySelectorAll('.case-shot'));
+  const pairSize = 2;
+  let currentStart = 0;
+  let animating = false;
+
+  function setStageHeight(start) {
+    const visible = cards.slice(start, Math.min(start + pairSize, cards.length));
+    const height = Math.max(...visible.map(card => card.offsetHeight), 0);
+    if (height) grid.style.minHeight = height + 'px';
+  }
+
+  function showPair(start) {
+    cards.forEach((card, index) => {
+      card.classList.remove(
+        'proof-hidden', 'proof-current', 'proof-exit-left', 'proof-enter-right',
+        'proof-exit-right', 'proof-enter-left'
+      );
+      if (index >= start && index < start + pairSize) {
+        card.classList.add('proof-current');
+      } else {
+        card.classList.add('proof-hidden');
+      }
+    });
+    setStageHeight(start);
+    button.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+  }
+
+  showPair(currentStart);
+  window.addEventListener('resize', () => setStageHeight(currentStart));
+
+  function moveForward(nextStart) {
+    animating = true;
+    const currentCards = cards.slice(currentStart, currentStart + pairSize);
+    const nextCards = cards.slice(nextStart, nextStart + pairSize);
+
+    nextCards.forEach(card => {
+      card.classList.remove('proof-hidden', 'proof-current', 'proof-exit-left', 'proof-enter-right', 'proof-exit-right', 'proof-enter-left');
+      card.classList.add('proof-enter-right');
+    });
+    currentCards.forEach(card => {
+      card.classList.remove('proof-current', 'proof-enter-right');
+      card.classList.add('proof-exit-left');
+    });
+
+    window.setTimeout(function () {
+      currentStart = nextStart;
+      showPair(currentStart);
+      animating = false;
+    }, 560);
+  }
+
+  function moveBackwardOne(nextStart, done) {
+    const currentCards = cards.slice(currentStart, currentStart + pairSize);
+    const nextCards = cards.slice(nextStart, nextStart + pairSize);
+
+    nextCards.forEach(card => {
+      card.classList.remove('proof-hidden', 'proof-current', 'proof-exit-left', 'proof-enter-right', 'proof-exit-right', 'proof-enter-left');
+      card.classList.add('proof-enter-left');
+    });
+    currentCards.forEach(card => {
+      card.classList.remove('proof-current', 'proof-enter-left');
+      card.classList.add('proof-exit-right');
+    });
+
+    window.setTimeout(function () {
+      currentStart = nextStart;
+      showPair(currentStart);
+      done();
+    }, 75);
+  }
+
+  function rewindToFirst() {
+    animating = true;
+    const previous = currentStart - pairSize;
+    if (previous < 0) {
+      currentStart = 0;
+      showPair(0);
+      animating = false;
+      return;
+    }
+
+    moveBackwardOne(previous, function () {
+      if (currentStart > 0) {
+        rewindToFirst();
+      } else {
+        animating = false;
+      }
+    });
+  }
+
+  button.addEventListener('click', function () {
+    if (animating || !cards.length) return;
+
+    const nextStart = currentStart + pairSize;
+
+    // After page 7, rewind quickly through pages 6 → 5 → 4 → 3 → 2 → 1,
+    // so visitors can clearly see the loop restarting from the beginning.
+    if (nextStart >= cards.length) {
+      rewindToFirst();
+      return;
+    }
+
+    moveForward(nextStart);
+  });
+});
+</script>
+
+
+<script id="requested-image-viewer">
+document.addEventListener('DOMContentLoaded', function(){
+  // Green dot for Results; orange remains for Our Approach.
+  document.querySelectorAll('.case-shot-label h3').forEach(function(h){
+    if (h.textContent.trim().toLowerCase() === 'results we generated') h.classList.add('results-heading');
+  });
+  // Full image viewer for Selected Proof and Reviews. Click image to open; click again to close.
+  var viewer=document.createElement('div');
+  viewer.className='image-lightbox';
+  viewer.setAttribute('aria-hidden','true');
+  viewer.innerHTML='<img alt="Full image view">';
+  document.body.appendChild(viewer);
+  var viewerImg=viewer.querySelector('img');
+  function closeViewer(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');viewerImg.removeAttribute('src');}
+  document.querySelectorAll('#work .case-image, #reviews .review-card img').forEach(function(img){
+    img.addEventListener('click',function(e){
+      e.stopPropagation();
+      viewerImg.src=img.currentSrc || img.src;
+      viewerImg.alt=img.alt || 'Full image view';
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden','false');
+    });
+  });
+  viewer.addEventListener('click',closeViewer);
+  viewerImg.addEventListener('click',function(e){e.stopPropagation();closeViewer();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') closeViewer();});
+});
+</script>
+</body>
+</html>
+
+<style>
+/* Ashraf brand text treatment: metallic gold for the main navigation and footer */
+.logo > span.mark + span, .logo { }
+</style>
+<style>.ashraf-brand-text{color:#fff!important;background:none;-webkit-text-fill-color:#fff;display:inline-block;font-weight:400;letter-spacing:0;-webkit-text-stroke:0;text-shadow:none;font-family:inherit;}</style>
